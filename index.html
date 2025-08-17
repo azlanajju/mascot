@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animated Bot</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Arial", sans-serif;
+        perspective: 1000px;
+      }
+
+      .container {
+        text-align: center;
+        transform-style: preserve-3d;
+      }
+
+      .bot {
+        position: relative;
+        animation: breathe 3s ease-in-out infinite;
+        transform-style: preserve-3d;
+        filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+      }
+
+      .bot::after {
+        content: "";
+        position: absolute;
+        bottom: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 140px;
+        height: 20px;
+        background: radial-gradient(ellipse, rgba(0, 0, 0, 0.2) 0%, transparent 70%);
+        border-radius: 50%;
+        filter: blur(8px);
+        z-index: -1;
+      }
+
+      .bot-head {
+        width: 200px;
+        height: 140px;
+        background: linear-gradient(145deg, #f8f8f8, #e0e0e0, #c8c8c8);
+        border-radius: 70px 70px 50px 50px;
+        position: relative;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 0 0 3px rgba(255, 255, 255, 0.1);
+        margin: 0 auto 20px auto;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        transform: rotateX(5deg) translateZ(10px);
+        transform-style: preserve-3d;
+      }
+
+      .bot-head::before {
+        content: "";
+        position: absolute;
+        top: -5px;
+        left: -5px;
+        right: -5px;
+        bottom: -5px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.1));
+        border-radius: 75px 75px 55px 55px;
+        z-index: -1;
+        filter: blur(3px);
+      }
+
+      .screen {
+        width: 120px;
+        height: 60px;
+        background: linear-gradient(145deg, #1a1a1a, #2a2a2a, #0f0f0f);
+        border-radius: 30px;
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%) translateZ(15px);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        overflow: hidden;
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(255, 255, 255, 0.1), 0 0 20px rgba(65, 105, 225, 0.3), 0 0 0 2px rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        transform-style: preserve-3d;
+      }
+
+      .screen::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+        pointer-events: none;
+      }
+
+      .face-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+
+      .eyes-container {
+        display: flex;
+        justify-content: space-around;
+        width: 80px;
+        margin-top: 8px;
+      }
+
+      .mouth {
+        width: 20px;
+        height: 8px;
+        background: #4169e1;
+        border-radius: 10px;
+        margin-top: 6px;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 8px rgba(65, 105, 225, 0.6);
+        position: relative;
+        transform-origin: center;
+      }
+
+      .mouth.talking {
+        animation: mouth-talk 0.3s ease-in-out infinite alternate;
+      }
+
+      .mouth::after {
+        content: "";
+        position: absolute;
+        top: 1px;
+        left: 50%;
+        width: 6px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.4);
+        border-radius: 1px;
+        transform: translateX(-50%);
+      }
+
+      .eye {
+        width: 12px;
+        height: 35px;
+        background: linear-gradient(0deg, #4169e1, #6495ed, #4169e1);
+        border-radius: 6px;
+        animation: blink 4s infinite;
+        transition: all 0.1s ease;
+        box-shadow: 0 0 10px rgba(65, 105, 225, 0.8), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+        position: relative;
+      }
+
+      .eye::after {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 50%;
+        width: 4px;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 2px;
+        transform: translateX(-50%);
+      }
+
+      .eye.talking {
+        animation: talk-eyes 0.3s infinite alternate;
+      }
+
+      .bot-body {
+        width: 160px;
+        height: 120px;
+        background: linear-gradient(145deg, #fafafa, #e8e8e8, #d0d0d0);
+        border-radius: 40px;
+        margin: 0 auto;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), inset 0 3px 0 rgba(255, 255, 255, 0.8), inset 0 -3px 0 rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.1);
+        position: relative;
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        transform: rotateX(2deg) translateZ(5px);
+        transform-style: preserve-3d;
+      }
+
+      .bot-body::before {
+        content: "";
+        position: absolute;
+        top: -3px;
+        left: -3px;
+        right: -3px;
+        bottom: -3px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.1));
+        border-radius: 43px;
+        z-index: -1;
+        filter: blur(2px);
+      }
+
+      .bot-arms {
+        position: absolute;
+        width: 60px;
+        height: 100px;
+        top: 35px;
+      }
+
+      .bot-arms::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 2px;
+        height: 15px;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+        transform: translateX(-50%);
+        z-index: -1;
+      }
+
+      .bot-arm-left {
+        left: -45px;
+        transform-origin: top center;
+        animation: arm-idle-left 4s ease-in-out infinite;
+      }
+
+      .bot-arm-right {
+        right: -45px;
+        transform-origin: top center;
+        animation: arm-idle-right 4.5s ease-in-out infinite;
+      }
+
+      .bot-arm-left.talking {
+        animation: arm-talk-left 0.6s ease-in-out infinite alternate;
+      }
+
+      .bot-arm-right.talking {
+        animation: arm-talk-right 0.8s ease-in-out infinite alternate;
+      }
+
+      /* Emotion-specific arm movements */
+      .bot.happy .bot-arm-left {
+        animation: arm-happy-left 3s ease-in-out infinite;
+      }
+
+      .bot.happy .bot-arm-right {
+        animation: arm-happy-right 3.2s ease-in-out infinite;
+      }
+
+      .bot.curious .bot-arm-left {
+        animation: arm-curious-left 4s ease-in-out infinite;
+      }
+
+      .bot.curious .bot-arm-right {
+        animation: arm-curious-right 4.5s ease-in-out infinite;
+      }
+
+      .bot.angry .bot-arm-left {
+        animation: arm-angry-left 0.5s ease-in-out infinite;
+      }
+
+      .bot.angry .bot-arm-right {
+        animation: arm-angry-right 0.6s ease-in-out infinite;
+      }
+
+      .bot.sad .bot-arm-left {
+        animation: arm-sad-left 6s ease-in-out infinite;
+      }
+
+      .bot.sad .bot-arm-right {
+        animation: arm-sad-right 6.5s ease-in-out infinite;
+      }
+
+      .bot.excited .bot-arm-left {
+        animation: arm-excited-left 0.8s ease-in-out infinite;
+      }
+
+      .bot.excited .bot-arm-right {
+        animation: arm-excited-right 0.9s ease-in-out infinite;
+      }
+
+      .bot.sleepy .bot-arm-left {
+        animation: arm-sleepy-left 8s ease-in-out infinite;
+      }
+
+      .bot.sleepy .bot-arm-right {
+        animation: arm-sleepy-right 8.5s ease-in-out infinite;
+      }
+
+      .bot.confused .bot-arm-left {
+        animation: arm-confused-left 2s ease-in-out infinite;
+      }
+
+      .bot.confused .bot-arm-right {
+        animation: arm-confused-right 2.3s ease-in-out infinite;
+      }
+
+      .bot.surprised .bot-arm-left {
+        animation: arm-surprised-left 1.2s ease-in-out infinite;
+      }
+
+      .bot.surprised .bot-arm-right {
+        animation: arm-surprised-right 1.4s ease-in-out infinite;
+      }
+
+      .arm-upper {
+        width: 28px;
+        height: 55px;
+        background: linear-gradient(145deg, #f0f0f0, #d8d8d8, #c0c0c0);
+        border-radius: 14px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        position: relative;
+        margin: 0 auto;
+        transform-style: preserve-3d;
+        transform: translateZ(3px) rotate(15deg);
+        transform-origin: top center;
+      }
+
+      .arm-lower {
+        width: 24px;
+        height: 45px;
+        background: linear-gradient(145deg, #e8e8e8, #d0d0d0, #b8b8b8);
+        border-radius: 12px;
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        margin: 0 auto 0 auto;
+        transform-origin: top center;
+        transform-style: preserve-3d;
+        transform: translateZ(2px) rotate(-10deg);
+        position: relative;
+        top: -5px;
+      }
+
+      /* Left arm specific positioning */
+      .bot-arm-left .arm-upper {
+        transform: translateZ(3px) rotate(-15deg);
+      }
+
+      .bot-arm-left .arm-lower {
+        transform: translateZ(2px) rotate(10deg);
+      }
+
+      /* Right arm specific positioning */
+      .bot-arm-right .arm-upper {
+        transform: translateZ(3px) rotate(15deg);
+      }
+
+      .bot-arm-right .arm-lower {
+        transform: translateZ(2px) rotate(-10deg);
+      }
+
+      .bot-hand {
+        width: 20px;
+        height: 35px;
+        margin: 5px auto 0 auto;
+        position: relative;
+        transform-style: preserve-3d;
+        transform: translateZ(5px);
+        transition: all 0.3s ease;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+      }
+
+      .bot-hand svg {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+      }
+
+      .bot-hand .hand-fill {
+        fill: url(#handGradientLeft);
+        stroke: rgba(255, 255, 255, 0.4);
+        stroke-width: 0.5;
+      }
+
+      .bot-hand .hand-highlight {
+        fill: url(#highlightGradientLeft);
+        opacity: 0.8;
+      }
+
+      .bot-arm-right .hand-fill {
+        fill: url(#handGradientRight);
+      }
+
+      .bot-arm-right .hand-highlight {
+        fill: url(#highlightGradientRight);
+      }
+
+      /* Emotion-specific hand effects */
+      .bot.happy .bot-hand {
+        animation: hand-happy 2s ease-in-out infinite;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 3px 0 rgba(255, 255, 255, 0.9), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 215, 0, 0.3);
+      }
+
+      .bot.angry .bot-hand {
+        animation: hand-angry 0.5s ease-in-out infinite;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 3px 0 rgba(255, 255, 255, 0.9), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 99, 71, 0.4);
+      }
+
+      .bot.excited .bot-hand {
+        animation: hand-excited 0.8s ease-in-out infinite;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 3px 0 rgba(255, 255, 255, 0.9), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 20, 147, 0.4);
+      }
+
+      .thinking-bubble {
+        position: absolute;
+        top: -80px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(145deg, #ffffff, #f0f0f0, #e8e8e8);
+        border: 2px solid rgba(0, 0, 0, 0.1);
+        border-radius: 20px;
+        padding: 15px 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        opacity: 0;
+        transform: translateX(-50%) scale(0.8) translateY(10px);
+        transition: all 0.3s ease;
+        pointer-events: none;
+        z-index: 10;
+        min-width: 200px;
+        text-align: center;
+      }
+
+      .thinking-bubble::before {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-top: 12px solid #ffffff;
+        filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.1));
+      }
+
+      .thinking-bubble.show {
+        opacity: 1;
+        transform: translateX(-50%) scale(1) translateY(0);
+      }
+
+      .thinking-text {
+        font-size: 14px;
+        color: #333;
+        font-weight: 500;
+        line-height: 1.4;
+        margin: 0;
+        animation: typewriter 0.5s ease-in-out;
+      }
+
+      .thinking-dots {
+        display: inline-block;
+        margin-left: 2px;
+      }
+
+      .thinking-dots::after {
+        content: "";
+        animation: dots 1.5s infinite;
+      }
+
+      .bot-base {
+        width: 120px;
+        height: 40px;
+        background: linear-gradient(145deg, #e8e8e8, #d0d0d0, #b8b8b8);
+        border-radius: 60px;
+        margin: 15px auto 0 auto;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 0 rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transform: rotateX(-2deg) translateZ(2px);
+        transform-style: preserve-3d;
+      }
+
+      .controls {
+        margin-top: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .emotion-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .emotion-btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        position: relative;
+      }
+
+      .emotion-btn::before {
+        content: "";
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        right: -1px;
+        bottom: -1px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.1));
+        border-radius: 21px;
+        z-index: -1;
+        filter: blur(1px);
+      }
+
+      .emotion-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+      }
+
+      .emotion-btn.active {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      .emotion-happy {
+        background: linear-gradient(145deg, #ffd700, #ffa500);
+        color: #333;
+      }
+
+      .emotion-curious {
+        background: linear-gradient(145deg, #87ceeb, #4169e1);
+        color: white;
+      }
+
+      .emotion-angry {
+        background: linear-gradient(145deg, #ff6347, #dc143c);
+        color: white;
+      }
+
+      .emotion-sad {
+        background: linear-gradient(145deg, #778899, #483d8b);
+        color: white;
+      }
+
+      .emotion-excited {
+        background: linear-gradient(145deg, #ff1493, #ff69b4);
+        color: white;
+      }
+
+      .emotion-sleepy {
+        background: linear-gradient(145deg, #9370db, #8a2be2);
+        color: white;
+      }
+
+      .emotion-confused {
+        background: linear-gradient(145deg, #20b2aa, #008b8b);
+        color: white;
+      }
+
+      .emotion-surprised {
+        background: linear-gradient(145deg, #ffa500, #ffd700);
+        color: #333;
+      }
+
+      .emotion-neutral {
+        background: linear-gradient(145deg, #c0c0c0, #808080);
+        color: #333;
+      }
+
+      .talk-button {
+        padding: 15px 30px;
+        background: linear-gradient(145deg, #4169e1, #6495ed, #4169e1);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(65, 105, 225, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        transform: translateZ(10px);
+        position: relative;
+      }
+
+      .talk-button::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.1));
+        border-radius: 27px;
+        z-index: -1;
+        filter: blur(1px);
+      }
+
+      .talk-button:hover {
+        transform: translateY(-3px) translateZ(15px);
+        box-shadow: 0 12px 30px rgba(65, 105, 225, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+      }
+
+      .talk-button:active {
+        transform: translateY(-1px) translateZ(8px);
+      }
+
+      .talk-button.talking {
+        background: linear-gradient(145deg, #32cd32, #90ee90, #32cd32);
+        animation: pulse 0.5s infinite alternate;
+        box-shadow: 0 8px 20px rgba(50, 205, 50, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+      }
+
+      /* Emotion-specific movements and animations */
+      .bot.happy {
+        animation: breathe-happy 2s ease-in-out infinite;
+      }
+
+      .bot.happy .bot-head {
+        animation: head-bob-happy 2.5s ease-in-out infinite;
+      }
+
+      .bot.happy .bot-body {
+        animation: body-sway-happy 3s ease-in-out infinite;
+      }
+
+      .bot.happy .eye {
+        background: linear-gradient(0deg, #ffd700, #ffa500, #ffd700);
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+        border-radius: 50%;
+        width: 16px;
+        height: 22px;
+        animation: happy-sparkle 2s infinite;
+      }
+
+      .bot.happy .mouth {
+        width: 24px;
+        height: 12px;
+        border-radius: 0 0 12px 12px;
+        background: linear-gradient(0deg, #ffd700, #ffa500);
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        animation: happy-smile 2.5s infinite;
+      }
+
+      .bot.curious {
+        animation: breathe-curious 2.2s ease-in-out infinite;
+      }
+
+      .bot.curious .bot-head {
+        animation: head-tilt-curious 3s ease-in-out infinite;
+      }
+
+      .bot.curious .bot-body {
+        animation: body-lean-curious 4s ease-in-out infinite;
+      }
+
+      .bot.curious .eye {
+        background: linear-gradient(0deg, #87ceeb, #4169e1, #87ceeb);
+        box-shadow: 0 0 15px rgba(65, 105, 225, 0.8);
+        width: 14px;
+        height: 32px;
+        animation: curious-blink 2s infinite;
+      }
+
+      .bot.curious .mouth {
+        width: 16px;
+        height: 6px;
+        border-radius: 8px;
+        background: linear-gradient(0deg, #87ceeb, #4169e1);
+        animation: curious-mouth 3s infinite;
+      }
+
+      .bot.angry {
+        animation: breathe-angry 1s ease-in-out infinite;
+      }
+
+      .bot.angry .bot-head {
+        animation: head-shake-angry 0.8s ease-in-out infinite;
+      }
+
+      .bot.angry .bot-body {
+        animation: body-tremble-angry 0.3s ease-in-out infinite;
+      }
+
+      .bot.angry .eye {
+        background: linear-gradient(0deg, #ff6347, #dc143c, #ff6347);
+        box-shadow: 0 0 20px rgba(220, 20, 60, 1);
+        width: 8px;
+        height: 30px;
+        animation: angry-flicker 0.5s infinite;
+      }
+
+      .bot.angry .mouth {
+        width: 28px;
+        height: 16px;
+        border-radius: 14px;
+        background: linear-gradient(0deg, #ff6347, #dc143c);
+        box-shadow: 0 0 15px rgba(220, 20, 60, 0.8);
+        animation: angry-shout 0.8s infinite;
+      }
+
+      .bot.sad {
+        animation: breathe-sad 4s ease-in-out infinite;
+      }
+
+      .bot.sad .bot-head {
+        animation: head-droop-sad 5s ease-in-out infinite;
+      }
+
+      .bot.sad .bot-body {
+        animation: body-slump-sad 6s ease-in-out infinite;
+      }
+
+      .bot.sad .eye {
+        background: linear-gradient(0deg, #778899, #483d8b, #778899);
+        box-shadow: 0 0 10px rgba(72, 61, 139, 0.6);
+        width: 12px;
+        height: 20px;
+        animation: sad-droop 3s infinite;
+      }
+
+      .bot.sad .mouth {
+        width: 18px;
+        height: 6px;
+        border-radius: 9px 9px 0 0;
+        background: linear-gradient(0deg, #778899, #483d8b);
+        transform: rotate(180deg);
+        animation: sad-frown 4s infinite;
+      }
+
+      .bot.excited {
+        animation: breathe-excited 0.5s ease-in-out infinite;
+      }
+
+      .bot.excited .bot-head {
+        animation: head-bounce-excited 0.6s ease-in-out infinite;
+      }
+
+      .bot.excited .bot-body {
+        animation: body-wiggle-excited 0.4s ease-in-out infinite;
+      }
+
+      .bot.excited .eye {
+        background: linear-gradient(0deg, #ff1493, #ff69b4, #ff1493);
+        box-shadow: 0 0 20px rgba(255, 20, 147, 1);
+        width: 18px;
+        height: 26px;
+        animation: excited-bounce 0.3s infinite alternate;
+      }
+
+      .bot.excited .mouth {
+        width: 26px;
+        height: 14px;
+        border-radius: 0 0 13px 13px;
+        background: linear-gradient(0deg, #ff1493, #ff69b4);
+        box-shadow: 0 0 12px rgba(255, 20, 147, 0.8);
+        animation: excited-grin 0.5s infinite;
+      }
+
+      .bot.sleepy {
+        animation: breathe-sleepy 5s ease-in-out infinite;
+      }
+
+      .bot.sleepy .bot-head {
+        animation: head-nod-sleepy 4s ease-in-out infinite;
+      }
+
+      .bot.sleepy .bot-body {
+        animation: body-sway-sleepy 6s ease-in-out infinite;
+      }
+
+      .bot.sleepy .eye {
+        background: linear-gradient(0deg, #9370db, #8a2be2, #9370db);
+        box-shadow: 0 0 8px rgba(147, 112, 219, 0.5);
+        width: 12px;
+        height: 12px;
+        animation: sleepy-blink 4s infinite;
+      }
+
+      .bot.sleepy .mouth {
+        width: 14px;
+        height: 4px;
+        border-radius: 7px;
+        background: linear-gradient(0deg, #9370db, #8a2be2);
+        animation: sleepy-yawn 5s infinite;
+      }
+
+      .bot.confused {
+        animation: breathe-confused 2s ease-in-out infinite;
+      }
+
+      .bot.confused .bot-head {
+        animation: head-scratch-confused 3s ease-in-out infinite;
+      }
+
+      .bot.confused .bot-body {
+        animation: body-twist-confused 2.5s ease-in-out infinite;
+      }
+
+      .bot.confused .eye {
+        background: linear-gradient(0deg, #20b2aa, #008b8b, #20b2aa);
+        box-shadow: 0 0 12px rgba(32, 178, 170, 0.7);
+        width: 10px;
+        height: 28px;
+        animation: confused-spin 1s infinite;
+      }
+
+      .bot.confused .mouth {
+        width: 12px;
+        height: 6px;
+        border-radius: 6px;
+        background: linear-gradient(0deg, #20b2aa, #008b8b);
+        animation: confused-question 2s infinite;
+      }
+
+      .bot.surprised {
+        animation: breathe-surprised 1.5s ease-in-out infinite;
+      }
+
+      .bot.surprised .bot-head {
+        animation: head-jolt-surprised 2s ease-in-out infinite;
+      }
+
+      .bot.surprised .bot-body {
+        animation: body-jump-surprised 1.8s ease-in-out infinite;
+      }
+
+      .bot.surprised .eye {
+        background: linear-gradient(0deg, #ffa500, #ffd700, #ffa500);
+        box-shadow: 0 0 18px rgba(255, 165, 0, 1);
+        width: 20px;
+        height: 35px;
+        border-radius: 50%;
+        animation: surprised-wide 1.5s infinite;
+      }
+
+      .bot.surprised .mouth {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(0deg, #ffa500, #ffd700);
+        box-shadow: 0 0 10px rgba(255, 165, 0, 0.8);
+        animation: surprised-gasp 1.5s infinite;
+      }
+
+      /* Animations */
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: translateY(0) scale(1) rotateX(0deg);
+        }
+        50% {
+          transform: translateY(-12px) scale(1.03) rotateX(2deg);
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        90%,
+        100% {
+          height: 35px;
+          box-shadow: 0 0 10px rgba(65, 105, 225, 0.8), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+        }
+        95% {
+          height: 3px;
+          box-shadow: 0 0 5px rgba(65, 105, 225, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+      }
+
+      @keyframes talk-eyes {
+        0% {
+          height: 25px;
+          background: linear-gradient(0deg, #4169e1, #6495ed, #4169e1);
+          box-shadow: 0 0 15px rgba(65, 105, 225, 1), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+        }
+        50% {
+          height: 35px;
+          background: linear-gradient(0deg, #32cd32, #90ee90, #32cd32);
+          box-shadow: 0 0 20px rgba(50, 205, 50, 1), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+        }
+        100% {
+          height: 20px;
+          background: linear-gradient(0deg, #ff6347, #ff7f50, #ff6347);
+          box-shadow: 0 0 18px rgba(255, 99, 71, 1), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+        }
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1) translateZ(10px);
+          box-shadow: 0 8px 20px rgba(50, 205, 50, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+        }
+        100% {
+          transform: scale(1.05) translateZ(15px);
+          box-shadow: 0 12px 25px rgba(50, 205, 50, 0.6), inset 0 3px 0 rgba(255, 255, 255, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+        }
+      }
+
+      @keyframes talk-screen {
+        0% {
+          background: linear-gradient(145deg, #1a1a1a, #2a2a2a, #0f0f0f);
+          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(255, 255, 255, 0.1), 0 0 20px rgba(65, 105, 225, 0.3);
+        }
+        25% {
+          background: linear-gradient(145deg, #2a2a3a, #3a3a4a, #1f1f2f);
+          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(255, 255, 255, 0.1), 0 0 25px rgba(50, 205, 50, 0.4);
+        }
+        50% {
+          background: linear-gradient(145deg, #1a1a2a, #2a2a3a, #0f0f1f);
+          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(255, 255, 255, 0.1), 0 0 25px rgba(255, 99, 71, 0.4);
+        }
+        75% {
+          background: linear-gradient(145deg, #2a2a2a, #3a3a3a, #1f1f1f);
+          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(255, 255, 255, 0.1), 0 0 25px rgba(255, 215, 0, 0.4);
+        }
+        100% {
+          background: linear-gradient(145deg, #1a1a1a, #2a2a2a, #0f0f0f);
+          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(255, 255, 255, 0.1), 0 0 20px rgba(65, 105, 225, 0.3);
+        }
+      }
+
+      /* Arm Animations */
+      @keyframes arm-idle-left {
+        0%,
+        100% {
+          transform: rotate(-5deg);
+        }
+        50% {
+          transform: rotate(-12deg);
+        }
+      }
+
+      @keyframes arm-idle-right {
+        0%,
+        100% {
+          transform: rotate(5deg);
+        }
+        50% {
+          transform: rotate(12deg);
+        }
+      }
+
+      @keyframes arm-talk-left {
+        0% {
+          transform: rotate(-15deg) translateY(-5px);
+        }
+        25% {
+          transform: rotate(10deg) translateY(-10px);
+        }
+        50% {
+          transform: rotate(-20deg) translateY(-3px);
+        }
+        75% {
+          transform: rotate(15deg) translateY(-8px);
+        }
+        100% {
+          transform: rotate(-10deg) translateY(-6px);
+        }
+      }
+
+      @keyframes arm-talk-right {
+        0% {
+          transform: rotate(15deg) translateY(-3px);
+        }
+        25% {
+          transform: rotate(-10deg) translateY(-12px);
+        }
+        50% {
+          transform: rotate(20deg) translateY(-5px);
+        }
+        75% {
+          transform: rotate(-15deg) translateY(-9px);
+        }
+        100% {
+          transform: rotate(10deg) translateY(-7px);
+        }
+      }
+
+      /* Emotion-specific arm keyframes */
+      @keyframes arm-happy-left {
+        0%,
+        100% {
+          transform: rotate(-20deg) translateY(-8px);
+        }
+        25% {
+          transform: rotate(-8deg) translateY(-12px);
+        }
+        50% {
+          transform: rotate(-25deg) translateY(-5px);
+        }
+        75% {
+          transform: rotate(-12deg) translateY(-10px);
+        }
+      }
+
+      @keyframes arm-happy-right {
+        0%,
+        100% {
+          transform: rotate(20deg) translateY(-6px);
+        }
+        25% {
+          transform: rotate(30deg) translateY(-10px);
+        }
+        50% {
+          transform: rotate(15deg) translateY(-8px);
+        }
+        75% {
+          transform: rotate(25deg) translateY(-12px);
+        }
+      }
+
+      @keyframes arm-curious-left {
+        0%,
+        100% {
+          transform: rotate(-25deg) translateY(-3px);
+        }
+        50% {
+          transform: rotate(-15deg) translateY(-8px);
+        }
+      }
+
+      @keyframes arm-curious-right {
+        0%,
+        100% {
+          transform: rotate(25deg) translateY(-5px);
+        }
+        50% {
+          transform: rotate(15deg) translateY(-10px);
+        }
+      }
+
+      @keyframes arm-angry-left {
+        0%,
+        100% {
+          transform: rotate(-35deg) translateY(-15px);
+        }
+        25% {
+          transform: rotate(-20deg) translateY(-20px);
+        }
+        50% {
+          transform: rotate(-40deg) translateY(-12px);
+        }
+        75% {
+          transform: rotate(-25deg) translateY(-18px);
+        }
+      }
+
+      @keyframes arm-angry-right {
+        0%,
+        100% {
+          transform: rotate(35deg) translateY(-18px);
+        }
+        25% {
+          transform: rotate(30deg) translateY(-22px);
+        }
+        50% {
+          transform: rotate(40deg) translateY(-15px);
+        }
+        75% {
+          transform: rotate(33deg) translateY(-20px);
+        }
+      }
+
+      @keyframes arm-sad-left {
+        0%,
+        100% {
+          transform: rotate(-5deg) translateY(5px);
+        }
+        50% {
+          transform: rotate(-12deg) translateY(8px);
+        }
+      }
+
+      @keyframes arm-sad-right {
+        0%,
+        100% {
+          transform: rotate(5deg) translateY(3px);
+        }
+        50% {
+          transform: rotate(15deg) translateY(6px);
+        }
+      }
+
+      @keyframes arm-excited-left {
+        0%,
+        100% {
+          transform: rotate(-25deg) translateY(-20px);
+        }
+        25% {
+          transform: rotate(-15deg) translateY(-25px);
+        }
+        50% {
+          transform: rotate(-30deg) translateY(-18px);
+        }
+        75% {
+          transform: rotate(-20deg) translateY(-22px);
+        }
+      }
+
+      @keyframes arm-excited-right {
+        0%,
+        100% {
+          transform: rotate(25deg) translateY(-22px);
+        }
+        25% {
+          transform: rotate(35deg) translateY(-28px);
+        }
+        50% {
+          transform: rotate(20deg) translateY(-25px);
+        }
+        75% {
+          transform: rotate(30deg) translateY(-30px);
+        }
+      }
+
+      @keyframes arm-sleepy-left {
+        0%,
+        100% {
+          transform: rotate(-8deg) translateY(2px);
+        }
+        50% {
+          transform: rotate(-15deg) translateY(5px);
+        }
+      }
+
+      @keyframes arm-sleepy-right {
+        0%,
+        100% {
+          transform: rotate(8deg) translateY(1px);
+        }
+        50% {
+          transform: rotate(18deg) translateY(4px);
+        }
+      }
+
+      @keyframes arm-confused-left {
+        0%,
+        100% {
+          transform: rotate(-18deg) translateY(-5px) rotateZ(0deg);
+        }
+        25% {
+          transform: rotate(-12deg) translateY(-8px) rotateZ(-5deg);
+        }
+        50% {
+          transform: rotate(-22deg) translateY(-3px) rotateZ(0deg);
+        }
+        75% {
+          transform: rotate(-15deg) translateY(-6px) rotateZ(5deg);
+        }
+      }
+
+      @keyframes arm-confused-right {
+        0%,
+        100% {
+          transform: rotate(18deg) translateY(-3px) rotateZ(0deg);
+        }
+        25% {
+          transform: rotate(22deg) translateY(-6px) rotateZ(5deg);
+        }
+        50% {
+          transform: rotate(12deg) translateY(-8px) rotateZ(0deg);
+        }
+        75% {
+          transform: rotate(25deg) translateY(-5px) rotateZ(-5deg);
+        }
+      }
+
+      @keyframes arm-surprised-left {
+        0%,
+        100% {
+          transform: rotate(-35deg) translateY(-25px);
+        }
+        25% {
+          transform: rotate(-25deg) translateY(-30px);
+        }
+        50% {
+          transform: rotate(-40deg) translateY(-20px);
+        }
+        75% {
+          transform: rotate(-30deg) translateY(-28px);
+        }
+      }
+
+      @keyframes arm-surprised-right {
+        0%,
+        100% {
+          transform: rotate(35deg) translateY(-28px);
+        }
+        25% {
+          transform: rotate(45deg) translateY(-35px);
+        }
+        50% {
+          transform: rotate(30deg) translateY(-25px);
+        }
+        75% {
+          transform: rotate(40deg) translateY(-32px);
+        }
+      }
+
+      /* Hand animations */
+      @keyframes hand-happy {
+        0%,
+        100% {
+          transform: translateZ(5px) scale(1);
+        }
+        50% {
+          transform: translateZ(5px) scale(1.05);
+        }
+      }
+
+      @keyframes hand-angry {
+        0%,
+        100% {
+          transform: translateZ(5px) scale(1);
+        }
+        25% {
+          transform: translateZ(5px) scale(1.08);
+        }
+        50% {
+          transform: translateZ(5px) scale(1);
+        }
+        75% {
+          transform: translateZ(5px) scale(1.05);
+        }
+      }
+
+      @keyframes hand-excited {
+        0%,
+        100% {
+          transform: translateZ(5px) scale(1) rotate(0deg);
+        }
+        25% {
+          transform: translateZ(5px) scale(1.06) rotate(3deg);
+        }
+        50% {
+          transform: translateZ(5px) scale(1.03) rotate(-2deg);
+        }
+        75% {
+          transform: translateZ(5px) scale(1.08) rotate(2deg);
+        }
+      }
+
+      @keyframes mouth-talk {
+        0% {
+          transform: scaleY(1);
+          height: 8px;
+        }
+        100% {
+          transform: scaleY(1.3);
+          height: 10px;
+        }
+      }
+
+      @keyframes typewriter {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes dots {
+        0%,
+        20% {
+          content: "";
+        }
+        40% {
+          content: ".";
+        }
+        60% {
+          content: "..";
+        }
+        80%,
+        100% {
+          content: "...";
+        }
+      }
+
+      /* Emotion-specific animations */
+      @keyframes curious-blink {
+        0%,
+        85%,
+        100% {
+          height: 35px;
+        }
+        90% {
+          height: 5px;
+        }
+        95% {
+          height: 35px;
+        }
+        97% {
+          height: 5px;
+        }
+      }
+
+      @keyframes angry-flicker {
+        0%,
+        50%,
+        100% {
+          opacity: 1;
+        }
+        25%,
+        75% {
+          opacity: 0.7;
+        }
+      }
+
+      @keyframes sad-droop {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(3px);
+        }
+      }
+
+      @keyframes excited-bounce {
+        0% {
+          transform: scale(1) translateY(0);
+        }
+        100% {
+          transform: scale(1.1) translateY(-2px);
+        }
+      }
+
+      @keyframes sleepy-blink {
+        0%,
+        70%,
+        100% {
+          height: 15px;
+        }
+        75%,
+        95% {
+          height: 3px;
+        }
+      }
+
+      @keyframes confused-spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(-5deg);
+        }
+        50% {
+          transform: rotate(0deg);
+        }
+        75% {
+          transform: rotate(5deg);
+        }
+        100% {
+          transform: rotate(0deg);
+        }
+      }
+
+      /* Body movement animations for emotions */
+      @keyframes breathe-happy {
+        0%,
+        100% {
+          transform: translateY(0) scale(1) rotateZ(0deg);
+        }
+        50% {
+          transform: translateY(-15px) scale(1.05) rotateZ(2deg);
+        }
+      }
+
+      @keyframes head-bob-happy {
+        0%,
+        100% {
+          transform: rotateX(5deg) translateY(0) rotateZ(0deg);
+        }
+        25% {
+          transform: rotateX(8deg) translateY(-3px) rotateZ(1deg);
+        }
+        50% {
+          transform: rotateX(3deg) translateY(-5px) rotateZ(-1deg);
+        }
+        75% {
+          transform: rotateX(7deg) translateY(-2px) rotateZ(0.5deg);
+        }
+      }
+
+      @keyframes body-sway-happy {
+        0%,
+        100% {
+          transform: rotateX(2deg) rotateZ(0deg);
+        }
+        33% {
+          transform: rotateX(1deg) rotateZ(1deg);
+        }
+        66% {
+          transform: rotateX(3deg) rotateZ(-1deg);
+        }
+      }
+
+      @keyframes breathe-curious {
+        0%,
+        100% {
+          transform: translateY(0) scale(1) rotateZ(0deg);
+        }
+        50% {
+          transform: translateY(-10px) scale(1.02) rotateZ(1deg);
+        }
+      }
+
+      @keyframes head-tilt-curious {
+        0%,
+        100% {
+          transform: rotateX(5deg) rotateZ(0deg);
+        }
+        25% {
+          transform: rotateX(8deg) rotateZ(-3deg);
+        }
+        50% {
+          transform: rotateX(6deg) rotateZ(0deg);
+        }
+        75% {
+          transform: rotateX(7deg) rotateZ(3deg);
+        }
+      }
+
+      @keyframes body-lean-curious {
+        0%,
+        100% {
+          transform: rotateX(2deg) rotateZ(0deg);
+        }
+        50% {
+          transform: rotateX(1deg) rotateZ(2deg);
+        }
+      }
+
+      @keyframes breathe-angry {
+        0%,
+        100% {
+          transform: translateY(0) scale(1.02) rotateZ(0deg);
+        }
+        50% {
+          transform: translateY(-8px) scale(1.08) rotateZ(-1deg);
+        }
+      }
+
+      @keyframes head-shake-angry {
+        0%,
+        100% {
+          transform: rotateX(5deg) rotateZ(0deg);
+        }
+        25% {
+          transform: rotateX(3deg) rotateZ(-2deg);
+        }
+        50% {
+          transform: rotateX(7deg) rotateZ(0deg);
+        }
+        75% {
+          transform: rotateX(4deg) rotateZ(2deg);
+        }
+      }
+
+      @keyframes body-tremble-angry {
+        0%,
+        100% {
+          transform: rotateX(2deg) translateX(0);
+        }
+        25% {
+          transform: rotateX(3deg) translateX(-1px);
+        }
+        50% {
+          transform: rotateX(1deg) translateX(0);
+        }
+        75% {
+          transform: rotateX(3deg) translateX(1px);
+        }
+      }
+
+      @keyframes breathe-sad {
+        0%,
+        100% {
+          transform: translateY(5px) scale(0.98) rotateZ(0deg);
+        }
+        50% {
+          transform: translateY(-5px) scale(0.99) rotateZ(-1deg);
+        }
+      }
+
+      @keyframes head-droop-sad {
+        0%,
+        100% {
+          transform: rotateX(5deg) rotateZ(0deg) translateY(0);
+        }
+        50% {
+          transform: rotateX(10deg) rotateZ(-2deg) translateY(3px);
+        }
+      }
+
+      @keyframes body-slump-sad {
+        0%,
+        100% {
+          transform: rotateX(2deg) rotateZ(0deg) translateY(0);
+        }
+        50% {
+          transform: rotateX(5deg) rotateZ(-1deg) translateY(2px);
+        }
+      }
+
+      @keyframes breathe-excited {
+        0%,
+        100% {
+          transform: translateY(0) scale(1) rotateZ(0deg);
+        }
+        50% {
+          transform: translateY(-20px) scale(1.08) rotateZ(3deg);
+        }
+      }
+
+      @keyframes head-bounce-excited {
+        0%,
+        100% {
+          transform: rotateX(5deg) translateY(0) rotateZ(0deg);
+        }
+        25% {
+          transform: rotateX(2deg) translateY(-8px) rotateZ(-2deg);
+        }
+        50% {
+          transform: rotateX(8deg) translateY(-12px) rotateZ(0deg);
+        }
+        75% {
+          transform: rotateX(3deg) translateY(-6px) rotateZ(2deg);
+        }
+      }
+
+      @keyframes body-wiggle-excited {
+        0%,
+        100% {
+          transform: rotateX(2deg) rotateZ(0deg);
+        }
+        25% {
+          transform: rotateX(0deg) rotateZ(2deg);
+        }
+        50% {
+          transform: rotateX(4deg) rotateZ(0deg);
+        }
+        75% {
+          transform: rotateX(1deg) rotateZ(-2deg);
+        }
+      }
+
+      @keyframes breathe-sleepy {
+        0%,
+        100% {
+          transform: translateY(0) scale(0.95) rotateZ(0deg);
+        }
+        50% {
+          transform: translateY(-5px) scale(0.98) rotateZ(2deg);
+        }
+      }
+
+      @keyframes head-nod-sleepy {
+        0%,
+        70%,
+        100% {
+          transform: rotateX(5deg) rotateZ(0deg);
+        }
+        10% {
+          transform: rotateX(15deg) rotateZ(1deg);
+        }
+        20% {
+          transform: rotateX(8deg) rotateZ(0deg);
+        }
+      }
+
+      @keyframes body-sway-sleepy {
+        0%,
+        100% {
+          transform: rotateX(2deg) rotateZ(0deg);
+        }
+        25% {
+          transform: rotateX(4deg) rotateZ(3deg);
+        }
+        75% {
+          transform: rotateX(3deg) rotateZ(-3deg);
+        }
+      }
+
+      @keyframes breathe-confused {
+        0%,
+        100% {
+          transform: translateY(0) scale(1) rotateZ(0deg);
+        }
+        50% {
+          transform: translateY(-8px) scale(1.01) rotateZ(-2deg);
+        }
+      }
+
+      @keyframes head-scratch-confused {
+        0%,
+        100% {
+          transform: rotateX(5deg) rotateZ(0deg);
+        }
+        25% {
+          transform: rotateX(3deg) rotateZ(4deg);
+        }
+        50% {
+          transform: rotateX(8deg) rotateZ(0deg);
+        }
+        75% {
+          transform: rotateX(6deg) rotateZ(-4deg);
+        }
+      }
+
+      @keyframes body-twist-confused {
+        0%,
+        100% {
+          transform: rotateX(2deg) rotateY(0deg) rotateZ(0deg);
+        }
+        25% {
+          transform: rotateX(1deg) rotateY(3deg) rotateZ(1deg);
+        }
+        50% {
+          transform: rotateX(3deg) rotateY(0deg) rotateZ(0deg);
+        }
+        75% {
+          transform: rotateX(1deg) rotateY(-3deg) rotateZ(-1deg);
+        }
+      }
+
+      /* Mouth animations */
+      @keyframes happy-smile {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      @keyframes happy-sparkle {
+        0%,
+        100% {
+          box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+        }
+        50% {
+          box-shadow: 0 0 25px rgba(255, 215, 0, 1), 0 0 35px rgba(255, 215, 0, 0.5);
+        }
+      }
+
+      @keyframes curious-mouth {
+        0%,
+        100% {
+          width: 16px;
+          height: 6px;
+        }
+        50% {
+          width: 14px;
+          height: 8px;
+        }
+      }
+
+      @keyframes angry-shout {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        25% {
+          transform: scale(1.2);
+        }
+        50% {
+          transform: scale(1);
+        }
+        75% {
+          transform: scale(1.1);
+        }
+      }
+
+      @keyframes sad-frown {
+        0%,
+        100% {
+          opacity: 0.8;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes excited-grin {
+        0%,
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+        50% {
+          transform: scale(1.15) rotate(1deg);
+        }
+      }
+
+      @keyframes sleepy-yawn {
+        0%,
+        80%,
+        100% {
+          width: 14px;
+          height: 4px;
+        }
+        10% {
+          width: 18px;
+          height: 8px;
+        }
+      }
+
+      @keyframes confused-question {
+        0%,
+        100% {
+          transform: rotate(0deg) scale(1);
+        }
+        25% {
+          transform: rotate(-5deg) scale(0.9);
+        }
+        75% {
+          transform: rotate(5deg) scale(1.1);
+        }
+      }
+
+      @keyframes surprised-gasp {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.9;
+        }
+        50% {
+          transform: scale(1.3);
+          opacity: 1;
+        }
+      }
+
+      @keyframes surprised-wide {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        20% {
+          transform: scale(1.2);
+        }
+        40% {
+          transform: scale(1.1);
+        }
+        60% {
+          transform: scale(1.15);
+        }
+      }
+
+      /* Surprised emotion animations */
+      @keyframes breathe-surprised {
+        0%,
+        100% {
+          transform: translateY(0) scale(1) rotateZ(0deg);
+        }
+        20% {
+          transform: translateY(-25px) scale(1.1) rotateZ(-2deg);
+        }
+        40% {
+          transform: translateY(-15px) scale(1.05) rotateZ(1deg);
+        }
+        60% {
+          transform: translateY(-20px) scale(1.08) rotateZ(0deg);
+        }
+      }
+
+      @keyframes head-jolt-surprised {
+        0%,
+        100% {
+          transform: rotateX(5deg) rotateZ(0deg) translateY(0);
+        }
+        10% {
+          transform: rotateX(0deg) rotateZ(-3deg) translateY(-8px);
+        }
+        30% {
+          transform: rotateX(8deg) rotateZ(2deg) translateY(-5px);
+        }
+        50% {
+          transform: rotateX(3deg) rotateZ(-1deg) translateY(-6px);
+        }
+      }
+
+      @keyframes body-jump-surprised {
+        0%,
+        100% {
+          transform: rotateX(2deg) rotateZ(0deg) translateY(0);
+        }
+        15% {
+          transform: rotateX(-1deg) rotateZ(2deg) translateY(-10px);
+        }
+        35% {
+          transform: rotateX(4deg) rotateZ(-1deg) translateY(-6px);
+        }
+        55% {
+          transform: rotateX(1deg) rotateZ(1deg) translateY(-8px);
+        }
+      }
+
+      .screen.talking {
+        animation: talk-screen 0.3s infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="bot" id="bot">
+        <div class="thinking-bubble" id="thinkingBubble">
+          <p class="thinking-text" id="thinkingText">Hello there!</p>
+        </div>
+        <div class="bot-head">
+          <div class="screen" id="screen">
+            <div class="face-container">
+              <div class="eyes-container">
+                <div class="eye" id="leftEye"></div>
+                <div class="eye" id="rightEye"></div>
+              </div>
+              <div class="mouth" id="mouth"></div>
+            </div>
+          </div>
+        </div>
+        <div class="bot-body">
+          <div class="bot-arms bot-arm-left" id="leftArm">
+            <div class="arm-upper">
+              <div class="arm-lower">
+                <div class="bot-hand">
+                  <svg viewBox="0 0 20 35" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="handGradientLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color: #f8f8f8; stop-opacity: 1" />
+                        <stop offset="20%" style="stop-color: #ffffff; stop-opacity: 1" />
+                        <stop offset="50%" style="stop-color: #f0f0f0; stop-opacity: 1" />
+                        <stop offset="80%" style="stop-color: #e8e8e8; stop-opacity: 1" />
+                        <stop offset="100%" style="stop-color: #d8d8d8; stop-opacity: 1" />
+                      </linearGradient>
+                      <linearGradient id="highlightGradientLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.9" />
+                        <stop offset="50%" style="stop-color: #ffffff; stop-opacity: 0.6" />
+                        <stop offset="100%" style="stop-color: #ffffff; stop-opacity: 0.3" />
+                      </linearGradient>
+                    </defs>
+                    <path class="hand-fill" d="M10 2 C12 2, 18 4, 18 8 C18 12, 16 15, 15 18 C14 21, 13 25, 12 28 C11 31, 10 33, 10 35 C10 33, 9 31, 8 28 C7 25, 6 21, 5 18 C4 15, 2 12, 2 8 C2 4, 8 2, 10 2 Z" />
+                    <path class="hand-highlight" d="M10 2 C11 2, 12 3, 12 8 C12 12, 11 15, 10 18 C9 21, 8 25, 8 28 C8 31, 8 33, 8 35 C8 33, 8 31, 8 28 C8 25, 9 21, 10 18 C11 15, 12 12, 12 8 C12 3, 11 2, 10 2 Z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bot-arms bot-arm-right" id="rightArm">
+            <div class="arm-upper">
+              <div class="arm-lower">
+                <div class="bot-hand">
+                  <svg viewBox="0 0 20 35" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="handGradientRight" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color: #f8f8f8; stop-opacity: 1" />
+                        <stop offset="20%" style="stop-color: #ffffff; stop-opacity: 1" />
+                        <stop offset="50%" style="stop-color: #f0f0f0; stop-opacity: 1" />
+                        <stop offset="80%" style="stop-color: #e8e8e8; stop-opacity: 1" />
+                        <stop offset="100%" style="stop-color: #d8d8d8; stop-opacity: 1" />
+                      </linearGradient>
+                      <linearGradient id="highlightGradientRight" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.9" />
+                        <stop offset="50%" style="stop-color: #ffffff; stop-opacity: 0.6" />
+                        <stop offset="100%" style="stop-color: #ffffff; stop-opacity: 0.3" />
+                      </linearGradient>
+                    </defs>
+                    <path class="hand-fill" d="M10 2 C12 2, 18 4, 18 8 C18 12, 16 15, 15 18 C14 21, 13 25, 12 28 C11 31, 10 33, 10 35 C10 33, 9 31, 8 28 C7 25, 6 21, 5 18 C4 15, 2 12, 2 8 C2 4, 8 2, 10 2 Z" />
+                    <path class="hand-highlight" d="M10 2 C11 2, 12 3, 12 8 C12 12, 11 15, 10 18 C9 21, 8 25, 8 28 C8 31, 8 33, 8 35 C8 33, 8 31, 8 28 C8 25, 9 21, 10 18 C11 15, 12 12, 12 8 C12 3, 11 2, 10 2 Z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bot-base"></div>
+      </div>
+
+      <div class="controls">
+        <div class="emotion-buttons">
+          <button class="emotion-btn emotion-happy" onclick="setEmotion('happy')">😊 Happy</button>
+          <button class="emotion-btn emotion-curious" onclick="setEmotion('curious')">🤔 Curious</button>
+          <button class="emotion-btn emotion-angry" onclick="setEmotion('angry')">😠 Angry</button>
+          <button class="emotion-btn emotion-sad" onclick="setEmotion('sad')">😢 Sad</button>
+          <button class="emotion-btn emotion-excited" onclick="setEmotion('excited')">🤩 Excited</button>
+          <button class="emotion-btn emotion-sleepy" onclick="setEmotion('sleepy')">😴 Sleepy</button>
+          <button class="emotion-btn emotion-confused" onclick="setEmotion('confused')">😵 Confused</button>
+          <button class="emotion-btn emotion-surprised" onclick="setEmotion('surprised')">😲 Surprised</button>
+          <button class="emotion-btn emotion-neutral active" onclick="setEmotion('neutral')">😐 Neutral</button>
+        </div>
+
+        <button class="talk-button" id="talkButton" onclick="toggleTalk()">
+          <span id="buttonText">Make Me Talk!</span>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let isTalking = false;
+      let talkTimeout;
+      let textIndex = 0;
+      let currentEmotion = "neutral";
+
+      const emotionTexts = {
+        happy: ["I'm so happy! 😊", "Life is wonderful!", "Everything is awesome!", "Feeling fantastic today!", "Joy and sunshine! ☀️", "Smiles everywhere!", "Happiness overload!", "Best day ever!"],
+        curious: ["Hmm, interesting... 🤔", "I wonder about this...", "Tell me more!", "How does this work?", "What if we try...?", "Fascinating discovery!", "Let's explore this!", "Questions, questions!"],
+        angry: ["I'm really upset! 😠", "This is frustrating!", "Grr! Not happy about this!", "System overload detected!", "Error! Error! Error!", "Steam coming out of ears!", "Need to cool down...", "Anger levels rising!"],
+        sad: ["Feeling a bit down... 😢", "This makes me sad...", "Tears in my circuits...", "Having a blue day...", "Melancholy mode active", "Rain clouds overhead", "Sigh... oh well...", "Need a virtual hug"],
+        excited: ["OMG! So exciting! 🤩", "WOOHOO! Amazing!", "I can't contain myself!", "Energy levels: MAXIMUM!", "This is incredible!", "Bouncing with joy!", "Excitement overload!", "BEST THING EVER!"],
+        sleepy: ["Yawn... so sleepy... 😴", "Zzz... almost dozed off", "Need more coffee...", "Power saving mode on", "Dreaming of electric sheep", "Naptime sounds nice...", "Eyelids getting heavy", "Just five more minutes..."],
+        confused: ["Wait, what? 😵", "Does not compute...", "Brain.exe has stopped", "Totally confused here!", "Spinning my processors", "Logic circuits tangled", "Error 404: Understanding", "Need to recalibrate!"],
+        surprised: ["Whoa! Didn't see that coming! 😲", "OMG! That's unexpected!", "Plot twist detected!", "My circuits are shocked!", "Well, I never!", "That caught me off guard!", "Surprise level: MAXIMUM!", "Did NOT compute that!"],
+        neutral: ["Hello there! 👋", "How are you doing?", "I'm thinking...", "Processing information", "That's interesting!", "Let me compute that", "Running calculations", "Ready to help you!"],
+      };
+
+      function setEmotion(emotion) {
+        currentEmotion = emotion;
+        const bot = document.getElementById("bot");
+        const buttons = document.querySelectorAll(".emotion-btn");
+
+        // Remove all emotion classes and active state
+        bot.className = "bot";
+        buttons.forEach((btn) => btn.classList.remove("active"));
+
+        // Add new emotion class and set active button
+        if (emotion !== "neutral") {
+          bot.classList.add(emotion);
+        }
+
+        // Set active button
+        document.querySelector(`.emotion-${emotion}`).classList.add("active");
+
+        // Update thinking text immediately if talking
+        if (isTalking) {
+          textIndex = 0;
+          updateThinkingText();
+        }
+      }
+
+      function updateThinkingText() {
+        const thinkingText = document.getElementById("thinkingText");
+        const bubble = document.getElementById("thinkingBubble");
+
+        if (isTalking) {
+          const texts = emotionTexts[currentEmotion];
+          thinkingText.textContent = texts[textIndex];
+          textIndex = (textIndex + 1) % texts.length;
+          bubble.classList.add("show");
+
+          // Change text every 1.5 seconds while talking
+          setTimeout(() => {
+            if (isTalking) {
+              updateThinkingText();
+            }
+          }, 1500);
+        } else {
+          bubble.classList.remove("show");
+        }
+      }
+
+      function toggleTalk() {
+        const button = document.getElementById("talkButton");
+        const buttonText = document.getElementById("buttonText");
+        const screen = document.getElementById("screen");
+        const leftEye = document.getElementById("leftEye");
+        const rightEye = document.getElementById("rightEye");
+        const leftArm = document.getElementById("leftArm");
+        const rightArm = document.getElementById("rightArm");
+        const mouth = document.getElementById("mouth");
+
+        if (!isTalking) {
+          // Start talking
+          isTalking = true;
+          button.classList.add("talking");
+          screen.classList.add("talking");
+          leftEye.classList.add("talking");
+          rightEye.classList.add("talking");
+          leftArm.classList.add("talking");
+          rightArm.classList.add("talking");
+          mouth.classList.add("talking");
+          buttonText.textContent = "Stop Talking";
+
+          // Start thinking animation with current emotion
+          textIndex = 0;
+          updateThinkingText();
+
+          // Auto-stop after 8 seconds
+          talkTimeout = setTimeout(() => {
+            if (isTalking) {
+              toggleTalk();
+            }
+          }, 8000);
+        } else {
+          // Stop talking
+          isTalking = false;
+          button.classList.remove("talking");
+          screen.classList.remove("talking");
+          leftEye.classList.remove("talking");
+          rightEye.classList.remove("talking");
+          leftArm.classList.remove("talking");
+          rightArm.classList.remove("talking");
+          mouth.classList.remove("talking");
+          buttonText.textContent = "Make Me Talk!";
+
+          // Hide thinking bubble
+          updateThinkingText();
+
+          if (talkTimeout) {
+            clearTimeout(talkTimeout);
+          }
+        }
+      }
+
+      // Add some random talk intervals for more liveliness
+      setInterval(() => {
+        if (!isTalking && Math.random() < 0.08) {
+          // 8% chance every 4 seconds
+          toggleTalk();
+          setTimeout(() => {
+            if (isTalking) {
+              toggleTalk();
+            }
+          }, 2000 + Math.random() * 3000); // Talk for 2-5 seconds
+        }
+      }, 4000);
+    </script>
+  </body>
+</html>
