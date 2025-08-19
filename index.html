@@ -37,7 +37,11 @@
         transform: translateX(-50%);
         width: 140px;
         height: 20px;
-        background: radial-gradient(ellipse, rgba(0, 0, 0, 0.2) 0%, transparent 70%);
+        background: radial-gradient(
+          ellipse,
+          rgba(0, 0, 0, 0.2) 0%,
+          transparent 70%
+        );
         border-radius: 50%;
         filter: blur(8px);
         z-index: -1;
@@ -46,34 +50,30 @@
       .bot-head {
         width: 200px;
         height: 140px;
-        background: linear-gradient(145deg, #f8f8f8, #e0e0e0, #c8c8c8);
-        border-radius: 70px 70px 50px 50px;
+        /* background: linear-gradient(145deg, #f8f8f8, #e0e0e0, #c8c8c8); */
+        border-radius: 90px 90px 120px 120px;
         position: relative;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), inset 0 2px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 0 0 3px rgba(255, 255, 255, 0.1);
-        margin: 0 auto 20px auto;
+        /* box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+          inset 0 2px 0 rgba(255, 255, 255, 0.8),
+          inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 0 0 3px rgba(255, 255, 255, 0.1); */
+        margin: 0 auto 10px auto;
         border: 2px solid rgba(255, 255, 255, 0.3);
         transform: rotateX(5deg) translateZ(10px);
         transform-style: preserve-3d;
+        overflow: hidden;
       }
-
-      .bot-head::before {
-        content: "";
-        position: absolute;
-        top: -5px;
-        left: -5px;
-        right: -5px;
-        bottom: -5px;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.1));
-        border-radius: 75px 75px 55px 55px;
-        z-index: -1;
-        filter: blur(3px);
+      .bot-head img{
+        height: 110%;
+        width: 110%;
+        margin-left: -5%;
+        margin-top: -5%;
       }
 
       .screen {
         width: 120px;
-        height: 60px;
+        height: 75px;
         background: linear-gradient(145deg, #1a1a1a, #2a2a2a, #0f0f0f);
-        border-radius: 30px;
+        border-radius: 30px 30px 50px 50px;
         position: absolute;
         top: 30px;
         left: 50%;
@@ -82,20 +82,27 @@
         justify-content: space-around;
         align-items: center;
         overflow: hidden;
-        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(255, 255, 255, 0.1), 0 0 20px rgba(65, 105, 225, 0.3), 0 0 0 2px rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8),
+          inset 0 -2px 10px rgba(255, 255, 255, 0.1),
+          0 0 20px rgba(65, 105, 225, 0.3), 0 0 0 2px rgba(255, 255, 255, 0.01);
         border: 2px solid rgba(255, 255, 255, 0.1);
         transform-style: preserve-3d;
       }
 
       .screen::before {
-        content: "";
+        /* content: "";
         position: absolute;
         top: 0;
         left: 0;
         right: 0;
         bottom: 0;
-        background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
-        pointer-events: none;
+        background: linear-gradient(
+          45deg,
+          transparent 30%,
+          rgba(255, 255, 255, 0.1) 50%,
+          transparent 70%
+        );
+        pointer-events: none; */
       }
 
       .face-container {
@@ -149,7 +156,8 @@
         border-radius: 6px;
         animation: blink 4s infinite;
         transition: all 0.1s ease;
-        box-shadow: 0 0 10px rgba(65, 105, 225, 0.8), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+        box-shadow: 0 0 10px rgba(65, 105, 225, 0.8),
+          inset 0 2px 0 rgba(255, 255, 255, 0.3);
         position: relative;
       }
 
@@ -171,48 +179,38 @@
 
       .bot-body {
         width: 160px;
-        height: 120px;
-        background: linear-gradient(145deg, #fafafa, #e8e8e8, #d0d0d0);
-        border-radius: 40px;
-        margin: 0 auto;
-        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3), inset 0 3px 0 rgba(255, 255, 255, 0.8), inset 0 -3px 0 rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(255, 255, 255, 0.1);
+        height: 150px;
         position: relative;
-        border: 2px solid rgba(255, 255, 255, 0.4);
+        margin: 0 auto;
         transform: rotateX(2deg) translateZ(5px);
         transform-style: preserve-3d;
       }
-
-      .bot-body::before {
-        content: "";
-        position: absolute;
-        top: -3px;
-        left: -3px;
-        right: -3px;
-        bottom: -3px;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.1));
-        border-radius: 43px;
-        z-index: -1;
-        filter: blur(2px);
+      .bot-body img {
+        height: 140px;
       }
 
       .bot-arms {
         position: absolute;
         width: 60px;
         height: 100px;
-        top: 35px;
+        top: 15px;
       }
 
-      .bot-arms::before {
+      /* .bot-arms::before {
         content: "";
         position: absolute;
         top: 0;
         left: 50%;
         width: 2px;
         height: 15px;
-        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
         transform: translateX(-50%);
         z-index: -1;
-      }
+      } */
 
       .bot-arm-left {
         left: -45px;
@@ -269,10 +267,17 @@
 
       .bot.excited .bot-arm-left {
         animation: arm-excited-left 0.8s ease-in-out infinite;
+              transform: rotate(130deg) !important;
+        top: 25px !important; 
+                left: -25px;
+
       }
 
       .bot.excited .bot-arm-right {
         animation: arm-excited-right 0.9s ease-in-out infinite;
+                transform: rotate(230deg) !important;
+        top: 25px !important;
+        left: 120px;
       }
 
       .bot.sleepy .bot-arm-left {
@@ -293,10 +298,16 @@
 
       .bot.surprised .bot-arm-left {
         animation: arm-surprised-left 1.2s ease-in-out infinite;
+              transform: rotate(130deg) !important;
+        top: 25px !important; 
+        left: -20px;
       }
 
       .bot.surprised .bot-arm-right {
         animation: arm-surprised-right 1.4s ease-in-out infinite;
+                transform: rotate(230deg) !important;
+        top: 25px !important;
+        left: 120px;
       }
 
       .arm-upper {
@@ -304,7 +315,9 @@
         height: 55px;
         background: linear-gradient(145deg, #f0f0f0, #d8d8d8, #c0c0c0);
         border-radius: 14px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.2);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2),
+          inset 0 2px 0 rgba(255, 255, 255, 0.7),
+          inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.2);
         border: 1px solid rgba(255, 255, 255, 0.3);
         position: relative;
         margin: 0 auto;
@@ -318,7 +331,9 @@
         height: 45px;
         background: linear-gradient(145deg, #e8e8e8, #d0d0d0, #b8b8b8);
         border-radius: 12px;
-        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.2);
+        box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2),
+          inset 0 2px 0 rgba(255, 255, 255, 0.6),
+          inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.2);
         border: 1px solid rgba(255, 255, 255, 0.3);
         margin: 0 auto 0 auto;
         transform-origin: top center;
@@ -347,20 +362,17 @@
       }
 
       .bot-hand {
-        width: 20px;
+        /* width: 20px;
         height: 35px;
         margin: 5px auto 0 auto;
         position: relative;
         transform-style: preserve-3d;
         transform: translateZ(5px);
         transition: all 0.3s ease;
-        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)); */
       }
-
-      .bot-hand svg {
-        width: 100%;
-        height: 100%;
-        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+      .bot-hand img {
+        height: 70px;
       }
 
       .bot-hand .hand-fill {
@@ -385,17 +397,28 @@
       /* Emotion-specific hand effects */
       .bot.happy .bot-hand {
         animation: hand-happy 2s ease-in-out infinite;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 3px 0 rgba(255, 255, 255, 0.9), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 215, 0, 0.3);
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3),
+          inset 0 3px 0 rgba(255, 255, 255, 0.9),
+          inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 215, 0, 0.3);
       }
 
       .bot.angry .bot-hand {
         animation: hand-angry 0.5s ease-in-out infinite;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 3px 0 rgba(255, 255, 255, 0.9), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 99, 71, 0.4);
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3),
+          inset 0 3px 0 rgba(255, 255, 255, 0.9);
       }
-
+      .bot.angry .bot-arm-left {
+        transform: rotate(130deg) !important;
+        top: 25px !important;
+        left: -20px;
+      }
+      .bot.angry .bot-arm-right {
+        transform: rotate(230deg) !important;
+        top: 25px !important;
+        left: 120px;
+      }
       .bot.excited .bot-hand {
         animation: hand-excited 0.8s ease-in-out infinite;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 3px 0 rgba(255, 255, 255, 0.9), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 20, 147, 0.4);
       }
 
       .thinking-bubble {
@@ -407,7 +430,8 @@
         border: 2px solid rgba(0, 0, 0, 0.1);
         border-radius: 20px;
         padding: 15px 20px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
         opacity: 0;
         transform: translateX(-50%) scale(0.8) translateY(10px);
         transition: all 0.3s ease;
@@ -455,18 +479,6 @@
         animation: dots 1.5s infinite;
       }
 
-      .bot-base {
-        width: 120px;
-        height: 40px;
-        background: linear-gradient(145deg, #e8e8e8, #d0d0d0, #b8b8b8);
-        border-radius: 60px;
-        margin: 15px auto 0 auto;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 0 rgba(0, 0, 0, 0.3), 0 0 0 2px rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        transform: rotateX(-2deg) translateZ(2px);
-        transform-style: preserve-3d;
-      }
-
       .controls {
         margin-top: 40px;
         display: flex;
@@ -503,7 +515,11 @@
         left: -1px;
         right: -1px;
         bottom: -1px;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.1));
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.1),
+          rgba(0, 0, 0, 0.1)
+        );
         border-radius: 21px;
         z-index: -1;
         filter: blur(1px);
@@ -573,7 +589,9 @@
         font-size: 16px;
         font-weight: bold;
         cursor: pointer;
-        box-shadow: 0 8px 20px rgba(65, 105, 225, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+        box-shadow: 0 8px 20px rgba(65, 105, 225, 0.4),
+          inset 0 2px 0 rgba(255, 255, 255, 0.3),
+          inset 0 -2px 0 rgba(0, 0, 0, 0.2);
         transition: all 0.3s ease;
         border: 2px solid rgba(255, 255, 255, 0.2);
         transform: translateZ(10px);
@@ -587,7 +605,11 @@
         left: -2px;
         right: -2px;
         bottom: -2px;
-        background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(0, 0, 0, 0.1));
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.2),
+          rgba(0, 0, 0, 0.1)
+        );
         border-radius: 27px;
         z-index: -1;
         filter: blur(1px);
@@ -595,7 +617,9 @@
 
       .talk-button:hover {
         transform: translateY(-3px) translateZ(15px);
-        box-shadow: 0 12px 30px rgba(65, 105, 225, 0.5), inset 0 2px 0 rgba(255, 255, 255, 0.4), inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+        box-shadow: 0 12px 30px rgba(65, 105, 225, 0.5),
+          inset 0 2px 0 rgba(255, 255, 255, 0.4),
+          inset 0 -2px 0 rgba(0, 0, 0, 0.3);
       }
 
       .talk-button:active {
@@ -605,7 +629,9 @@
       .talk-button.talking {
         background: linear-gradient(145deg, #32cd32, #90ee90, #32cd32);
         animation: pulse 0.5s infinite alternate;
-        box-shadow: 0 8px 20px rgba(50, 205, 50, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+        box-shadow: 0 8px 20px rgba(50, 205, 50, 0.4),
+          inset 0 2px 0 rgba(255, 255, 255, 0.3),
+          inset 0 -2px 0 rgba(0, 0, 0, 0.2);
       }
 
       /* Emotion-specific movements and animations */
@@ -856,11 +882,13 @@
         90%,
         100% {
           height: 35px;
-          box-shadow: 0 0 10px rgba(65, 105, 225, 0.8), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+          box-shadow: 0 0 10px rgba(65, 105, 225, 0.8),
+            inset 0 2px 0 rgba(255, 255, 255, 0.3);
         }
         95% {
           height: 3px;
-          box-shadow: 0 0 5px rgba(65, 105, 225, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+          box-shadow: 0 0 5px rgba(65, 105, 225, 0.4),
+            inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
       }
 
@@ -868,51 +896,68 @@
         0% {
           height: 25px;
           background: linear-gradient(0deg, #4169e1, #6495ed, #4169e1);
-          box-shadow: 0 0 15px rgba(65, 105, 225, 1), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+          box-shadow: 0 0 15px rgba(65, 105, 225, 1),
+            inset 0 2px 0 rgba(255, 255, 255, 0.3);
         }
         50% {
           height: 35px;
           background: linear-gradient(0deg, #32cd32, #90ee90, #32cd32);
-          box-shadow: 0 0 20px rgba(50, 205, 50, 1), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+          box-shadow: 0 0 20px rgba(50, 205, 50, 1),
+            inset 0 2px 0 rgba(255, 255, 255, 0.4);
         }
         100% {
           height: 20px;
           background: linear-gradient(0deg, #ff6347, #ff7f50, #ff6347);
-          box-shadow: 0 0 18px rgba(255, 99, 71, 1), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+          box-shadow: 0 0 18px rgba(255, 99, 71, 1),
+            inset 0 2px 0 rgba(255, 255, 255, 0.3);
         }
       }
 
       @keyframes pulse {
         0% {
           transform: scale(1) translateZ(10px);
-          box-shadow: 0 8px 20px rgba(50, 205, 50, 0.4), inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+          box-shadow: 0 8px 20px rgba(50, 205, 50, 0.4),
+            inset 0 2px 0 rgba(255, 255, 255, 0.3),
+            inset 0 -2px 0 rgba(0, 0, 0, 0.2);
         }
         100% {
           transform: scale(1.05) translateZ(15px);
-          box-shadow: 0 12px 25px rgba(50, 205, 50, 0.6), inset 0 3px 0 rgba(255, 255, 255, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+          box-shadow: 0 12px 25px rgba(50, 205, 50, 0.6),
+            inset 0 3px 0 rgba(255, 255, 255, 0.4),
+            inset 0 -3px 0 rgba(0, 0, 0, 0.3);
         }
       }
 
       @keyframes talk-screen {
         0% {
           background: linear-gradient(145deg, #1a1a1a, #2a2a2a, #0f0f0f);
-          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(255, 255, 255, 0.1), 0 0 20px rgba(65, 105, 225, 0.3);
+          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8),
+            inset 0 -2px 10px rgba(255, 255, 255, 0.1),
+            0 0 20px rgba(65, 105, 225, 0.3);
         }
         25% {
           background: linear-gradient(145deg, #2a2a3a, #3a3a4a, #1f1f2f);
-          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(255, 255, 255, 0.1), 0 0 25px rgba(50, 205, 50, 0.4);
+          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8),
+            inset 0 -2px 10px rgba(255, 255, 255, 0.1),
+            0 0 25px rgba(50, 205, 50, 0.4);
         }
         50% {
           background: linear-gradient(145deg, #1a1a2a, #2a2a3a, #0f0f1f);
-          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(255, 255, 255, 0.1), 0 0 25px rgba(255, 99, 71, 0.4);
+          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8),
+            inset 0 -2px 10px rgba(255, 255, 255, 0.1),
+            0 0 25px rgba(255, 99, 71, 0.4);
         }
         75% {
           background: linear-gradient(145deg, #2a2a2a, #3a3a3a, #1f1f1f);
-          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(255, 255, 255, 0.1), 0 0 25px rgba(255, 215, 0, 0.4);
+          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8),
+            inset 0 -2px 10px rgba(255, 255, 255, 0.1),
+            0 0 25px rgba(255, 215, 0, 0.4);
         }
         100% {
           background: linear-gradient(145deg, #1a1a1a, #2a2a2a, #0f0f0f);
-          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), inset 0 -2px 10px rgba(255, 255, 255, 0.1), 0 0 20px rgba(65, 105, 225, 0.3);
+          box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8),
+            inset 0 -2px 10px rgba(255, 255, 255, 0.1),
+            0 0 20px rgba(65, 105, 225, 0.3);
         }
       }
 
@@ -1641,7 +1686,8 @@
           box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
         }
         50% {
-          box-shadow: 0 0 25px rgba(255, 215, 0, 1), 0 0 35px rgba(255, 215, 0, 0.5);
+          box-shadow: 0 0 25px rgba(255, 215, 0, 1),
+            0 0 35px rgba(255, 215, 0, 0.5);
         }
       }
 
@@ -1808,6 +1854,7 @@
           <p class="thinking-text" id="thinkingText">Hello there!</p>
         </div>
         <div class="bot-head">
+            <img src="./botHead.png" alt="">
           <div class="screen" id="screen">
             <div class="face-container">
               <div class="eyes-container">
@@ -1819,73 +1866,73 @@
           </div>
         </div>
         <div class="bot-body">
+          <img src="./body.png" alt="" />
           <div class="bot-arms bot-arm-left" id="leftArm">
-            <div class="arm-upper">
-              <div class="arm-lower">
-                <div class="bot-hand">
-                  <svg viewBox="0 0 20 35" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <linearGradient id="handGradientLeft" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color: #f8f8f8; stop-opacity: 1" />
-                        <stop offset="20%" style="stop-color: #ffffff; stop-opacity: 1" />
-                        <stop offset="50%" style="stop-color: #f0f0f0; stop-opacity: 1" />
-                        <stop offset="80%" style="stop-color: #e8e8e8; stop-opacity: 1" />
-                        <stop offset="100%" style="stop-color: #d8d8d8; stop-opacity: 1" />
-                      </linearGradient>
-                      <linearGradient id="highlightGradientLeft" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.9" />
-                        <stop offset="50%" style="stop-color: #ffffff; stop-opacity: 0.6" />
-                        <stop offset="100%" style="stop-color: #ffffff; stop-opacity: 0.3" />
-                      </linearGradient>
-                    </defs>
-                    <path class="hand-fill" d="M10 2 C12 2, 18 4, 18 8 C18 12, 16 15, 15 18 C14 21, 13 25, 12 28 C11 31, 10 33, 10 35 C10 33, 9 31, 8 28 C7 25, 6 21, 5 18 C4 15, 2 12, 2 8 C2 4, 8 2, 10 2 Z" />
-                    <path class="hand-highlight" d="M10 2 C11 2, 12 3, 12 8 C12 12, 11 15, 10 18 C9 21, 8 25, 8 28 C8 31, 8 33, 8 35 C8 33, 8 31, 8 28 C8 25, 9 21, 10 18 C11 15, 12 12, 12 8 C12 3, 11 2, 10 2 Z" />
-                  </svg>
-                </div>
-              </div>
+            <div class="bot-hand">
+              <img src="./leftHand.png" alt="" />
             </div>
           </div>
           <div class="bot-arms bot-arm-right" id="rightArm">
-            <div class="arm-upper">
-              <div class="arm-lower">
-                <div class="bot-hand">
-                  <svg viewBox="0 0 20 35" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                      <linearGradient id="handGradientRight" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color: #f8f8f8; stop-opacity: 1" />
-                        <stop offset="20%" style="stop-color: #ffffff; stop-opacity: 1" />
-                        <stop offset="50%" style="stop-color: #f0f0f0; stop-opacity: 1" />
-                        <stop offset="80%" style="stop-color: #e8e8e8; stop-opacity: 1" />
-                        <stop offset="100%" style="stop-color: #d8d8d8; stop-opacity: 1" />
-                      </linearGradient>
-                      <linearGradient id="highlightGradientRight" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" style="stop-color: #ffffff; stop-opacity: 0.9" />
-                        <stop offset="50%" style="stop-color: #ffffff; stop-opacity: 0.6" />
-                        <stop offset="100%" style="stop-color: #ffffff; stop-opacity: 0.3" />
-                      </linearGradient>
-                    </defs>
-                    <path class="hand-fill" d="M10 2 C12 2, 18 4, 18 8 C18 12, 16 15, 15 18 C14 21, 13 25, 12 28 C11 31, 10 33, 10 35 C10 33, 9 31, 8 28 C7 25, 6 21, 5 18 C4 15, 2 12, 2 8 C2 4, 8 2, 10 2 Z" />
-                    <path class="hand-highlight" d="M10 2 C11 2, 12 3, 12 8 C12 12, 11 15, 10 18 C9 21, 8 25, 8 28 C8 31, 8 33, 8 35 C8 33, 8 31, 8 28 C8 25, 9 21, 10 18 C11 15, 12 12, 12 8 C12 3, 11 2, 10 2 Z" />
-                  </svg>
-                </div>
-              </div>
+            <div class="bot-hand">
+              <img src="./rightHand.png" alt="" />
             </div>
           </div>
         </div>
-        <div class="bot-base"></div>
       </div>
 
       <div class="controls">
         <div class="emotion-buttons">
-          <button class="emotion-btn emotion-happy" onclick="setEmotion('happy')">😊 Happy</button>
-          <button class="emotion-btn emotion-curious" onclick="setEmotion('curious')">🤔 Curious</button>
-          <button class="emotion-btn emotion-angry" onclick="setEmotion('angry')">😠 Angry</button>
-          <button class="emotion-btn emotion-sad" onclick="setEmotion('sad')">😢 Sad</button>
-          <button class="emotion-btn emotion-excited" onclick="setEmotion('excited')">🤩 Excited</button>
-          <button class="emotion-btn emotion-sleepy" onclick="setEmotion('sleepy')">😴 Sleepy</button>
-          <button class="emotion-btn emotion-confused" onclick="setEmotion('confused')">😵 Confused</button>
-          <button class="emotion-btn emotion-surprised" onclick="setEmotion('surprised')">😲 Surprised</button>
-          <button class="emotion-btn emotion-neutral active" onclick="setEmotion('neutral')">😐 Neutral</button>
+          <button
+            class="emotion-btn emotion-happy"
+            onclick="setEmotion('happy')"
+          >
+            😊 Happy
+          </button>
+          <button
+            class="emotion-btn emotion-curious"
+            onclick="setEmotion('curious')"
+          >
+            🤔 Curious
+          </button>
+          <button
+            class="emotion-btn emotion-angry"
+            onclick="setEmotion('angry')"
+          >
+            😠 Angry
+          </button>
+          <button class="emotion-btn emotion-sad" onclick="setEmotion('sad')">
+            😢 Sad
+          </button>
+          <button
+            class="emotion-btn emotion-excited"
+            onclick="setEmotion('excited')"
+          >
+            🤩 Excited
+          </button>
+          <button
+            class="emotion-btn emotion-sleepy"
+            onclick="setEmotion('sleepy')"
+          >
+            😴 Sleepy
+          </button>
+          <button
+            class="emotion-btn emotion-confused"
+            onclick="setEmotion('confused')"
+          >
+            😵 Confused
+          </button>
+          <button
+            class="emotion-btn emotion-surprised"
+            onclick="setEmotion('surprised')"
+          >
+            😲 Surprised
+          </button>
+          <button
+            class="emotion-btn emotion-neutral active"
+            onclick="setEmotion('neutral')"
+          >
+            😐 Neutral
+          </button>
         </div>
 
         <button class="talk-button" id="talkButton" onclick="toggleTalk()">
@@ -1901,15 +1948,96 @@
       let currentEmotion = "neutral";
 
       const emotionTexts = {
-        happy: ["I'm so happy! 😊", "Life is wonderful!", "Everything is awesome!", "Feeling fantastic today!", "Joy and sunshine! ☀️", "Smiles everywhere!", "Happiness overload!", "Best day ever!"],
-        curious: ["Hmm, interesting... 🤔", "I wonder about this...", "Tell me more!", "How does this work?", "What if we try...?", "Fascinating discovery!", "Let's explore this!", "Questions, questions!"],
-        angry: ["I'm really upset! 😠", "This is frustrating!", "Grr! Not happy about this!", "System overload detected!", "Error! Error! Error!", "Steam coming out of ears!", "Need to cool down...", "Anger levels rising!"],
-        sad: ["Feeling a bit down... 😢", "This makes me sad...", "Tears in my circuits...", "Having a blue day...", "Melancholy mode active", "Rain clouds overhead", "Sigh... oh well...", "Need a virtual hug"],
-        excited: ["OMG! So exciting! 🤩", "WOOHOO! Amazing!", "I can't contain myself!", "Energy levels: MAXIMUM!", "This is incredible!", "Bouncing with joy!", "Excitement overload!", "BEST THING EVER!"],
-        sleepy: ["Yawn... so sleepy... 😴", "Zzz... almost dozed off", "Need more coffee...", "Power saving mode on", "Dreaming of electric sheep", "Naptime sounds nice...", "Eyelids getting heavy", "Just five more minutes..."],
-        confused: ["Wait, what? 😵", "Does not compute...", "Brain.exe has stopped", "Totally confused here!", "Spinning my processors", "Logic circuits tangled", "Error 404: Understanding", "Need to recalibrate!"],
-        surprised: ["Whoa! Didn't see that coming! 😲", "OMG! That's unexpected!", "Plot twist detected!", "My circuits are shocked!", "Well, I never!", "That caught me off guard!", "Surprise level: MAXIMUM!", "Did NOT compute that!"],
-        neutral: ["Hello there! 👋", "How are you doing?", "I'm thinking...", "Processing information", "That's interesting!", "Let me compute that", "Running calculations", "Ready to help you!"],
+        happy: [
+          "I'm so happy! 😊",
+          "Life is wonderful!",
+          "Everything is awesome!",
+          "Feeling fantastic today!",
+          "Joy and sunshine! ☀️",
+          "Smiles everywhere!",
+          "Happiness overload!",
+          "Best day ever!",
+        ],
+        curious: [
+          "Hmm, interesting... 🤔",
+          "I wonder about this...",
+          "Tell me more!",
+          "How does this work?",
+          "What if we try...?",
+          "Fascinating discovery!",
+          "Let's explore this!",
+          "Questions, questions!",
+        ],
+        angry: [
+          "I'm really upset! 😠",
+          "This is frustrating!",
+          "Grr! Not happy about this!",
+          "System overload detected!",
+          "Error! Error! Error!",
+          "Steam coming out of ears!",
+          "Need to cool down...",
+          "Anger levels rising!",
+        ],
+        sad: [
+          "Feeling a bit down... 😢",
+          "This makes me sad...",
+          "Tears in my circuits...",
+          "Having a blue day...",
+          "Melancholy mode active",
+          "Rain clouds overhead",
+          "Sigh... oh well...",
+          "Need a virtual hug",
+        ],
+        excited: [
+          "OMG! So exciting! 🤩",
+          "WOOHOO! Amazing!",
+          "I can't contain myself!",
+          "Energy levels: MAXIMUM!",
+          "This is incredible!",
+          "Bouncing with joy!",
+          "Excitement overload!",
+          "BEST THING EVER!",
+        ],
+        sleepy: [
+          "Yawn... so sleepy... 😴",
+          "Zzz... almost dozed off",
+          "Need more coffee...",
+          "Power saving mode on",
+          "Dreaming of electric sheep",
+          "Naptime sounds nice...",
+          "Eyelids getting heavy",
+          "Just five more minutes...",
+        ],
+        confused: [
+          "Wait, what? 😵",
+          "Does not compute...",
+          "Brain.exe has stopped",
+          "Totally confused here!",
+          "Spinning my processors",
+          "Logic circuits tangled",
+          "Error 404: Understanding",
+          "Need to recalibrate!",
+        ],
+        surprised: [
+          "Whoa! Didn't see that coming! 😲",
+          "OMG! That's unexpected!",
+          "Plot twist detected!",
+          "My circuits are shocked!",
+          "Well, I never!",
+          "That caught me off guard!",
+          "Surprise level: MAXIMUM!",
+          "Did NOT compute that!",
+        ],
+        neutral: [
+          "Hello there! 👋",
+          "How are you doing?",
+          "I'm thinking...",
+          "Processing information",
+          "That's interesting!",
+          "Let me compute that",
+          "Running calculations",
+          "Ready to help you!",
+        ],
       };
 
       function setEmotion(emotion) {
